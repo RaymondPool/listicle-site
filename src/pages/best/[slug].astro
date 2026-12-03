@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import ProductCard from '../../components/ProductCard.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('listicles', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const updated = data.updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const jsonLd = data.faq.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: data.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : undefined;
+---
+<Base title={data.title} description={data.description} noindex={data.noindex} jsonLd={jsonLd}>
+  <h1>{data.title}</h1>
+  <p class="muted">Last updated {updated}</p>
+  <Disclosure />
+  <Content />
+  <h2>Our picks</h2>
+  {data.products.map((p, i) => (
+    <ProductCard
+      rank={i + 1}
+      name={p.name}
+      tagline={p.tagline}
+      bestFor={p.bestFor}
+      pricing={p.pricing}
+      pros={p.pros}
+      cons={p.cons}
+      affiliateUrl={p.affiliateUrl}
+      ctaLabel={p.ctaLabel}
+    />
+  ))}
+  {data.faq.length > 0 && (
+    <>
+      <h2>FAQ</h2>
+      {data.faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </>
+  )}
+</Base>
+
