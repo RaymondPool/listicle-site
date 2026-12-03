@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { SITE_NAME } from '../config';
+interface Props { title: string; description: string; noindex?: boolean; jsonLd?: object }
+const { title, description, noindex = false, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="site"><div class="wrap"><a href="/">{SITE_NAME}</a></div></header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="site">
+      <div class="wrap">
+        <a href="/disclosure">Affiliate disclosure</a> · © {new Date().getFullYear()} {SITE_NAME}
+      </div>
+    </footer>
+  </body>
+</html>
+
