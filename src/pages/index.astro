@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { SITE_NAME, SITE_TAGLINE } from '../config';
+
+const all = await getCollection('listicles', ({ data }) => !data.draft);
+const pages = all.sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
+---
+<Base title={SITE_NAME} description={SITE_TAGLINE}>
+  <h1>{SITE_NAME}</h1>
+  <p>{SITE_TAGLINE}</p>
+  <Disclosure />
+  <h2>Latest comparisons</h2>
+  {pages.length === 0 ? <p class="muted">Coming soon.</p> : (
+    <ul class="list">
+      {pages.map((p) => (
+        <li>
+          <a href={`/best/${p.id}/`}>{p.data.title}</a>
+          <div class="muted">{p.data.description}</div>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>
+
