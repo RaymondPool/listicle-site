@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: update to your real domain
 Sitemap: https://www.missedcallpicks.com/sitemap-index.xml
