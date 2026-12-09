@@ -13,7 +13,7 @@ interface Props {
 const { rank, name, tagline, bestFor, pricing, pros, cons, affiliateUrl, ctaLabel } = Astro.props;
 ---
 <section class="card">
-  <h3><span class="rank">#{rank}</span> {name}</h3>
+  <h3>{name}</h3>
   <p>{tagline}</p>
   {bestFor && <p class="muted"><strong>Best for:</strong> {bestFor}</p>}
   {pricing && <p class="muted"><strong>Pricing:</strong> {pricing}</p>}
