@@ -2,7 +2,7 @@
 title: "Best AI Receptionists for Small Business (2026)"
 description: "Three AI receptionist and call-answering options for small businesses, compared on what they do, what they cost, and the catches. Prices checked Dec 6, 2026."
 updated: 2026-12-06
-noindex: true
+noindex: false
 products:
   - name: "Nextiva XBert"
     tagline: "AI receptionist for calls, texts and web chats, sold on its own or added to a Nextiva phone plan."
@@ -41,7 +41,7 @@ products:
     cons:
       - "No public pricing, so you cannot compare cost before signing up."
       - "The site gives few details on specific CRM integrations."
-    # affiliateUrl: https://dialora.ai/?ref=... (use the link from your Dialora dashboard)
+    affiliateUrl: "https://dialora.ai/?ref=raymond"
     ctaLabel: "Try Dialora"
 faq:
   - q: "How much does an AI receptionist cost?"
