@@ -34,9 +34,9 @@ products:
       - "Check the vendor's terms for what happens when you go over your minutes."
     affiliateUrl: "https://heyrosie.com/?ref=raymond"
     ctaLabel: "Try Rosie"
-  - name: "My AI Front Desk"
+  - name: "My AI Front Desk (now Frontdesk)"
     tagline: "Phone answering bundled with web chat, texting, a built-in CRM and follow-up automations."
-    bestFor: "Businesses that want calls, texts, web chat and lead follow-up in one tool rather than calls alone."
+    bestFor: "Businesses that want calls, texts, web chat and lead follow-up in one tool rather than calls alone. The vendor now brands the product as Frontdesk, and its homepage leans toward property management, so check that it fits your trade."
     pricing: "Business-in-a-Box is $99/month, or $79/month billed annually. It includes 200 voice minutes, 100 chatbot conversations and 400 texts a month. Extra voice minutes are drawn from credits at 25 credits a minute, and 1 credit is $0.01. Auto-reload is $10 for 1,000 credits. 7-day free trial."
     pros:
       - "One plan covers voice, web chat, two-way texting, a CRM and follow-up sequences."
