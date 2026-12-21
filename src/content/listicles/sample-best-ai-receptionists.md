@@ -3,6 +3,7 @@ title: "Best AI Receptionists (SAMPLE PAGE)"
 description: "Placeholder page showing the listicle layout. Replace with researched content."
 updated: 2026-11-29
 noindex: true
+draft: true
 products:
   - name: "Product A (placeholder)"
     tagline: "Placeholder tagline. Replace after researching the real product."
