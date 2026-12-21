@@ -3,6 +3,7 @@ title: "Best AI Phone Answering for Small Business (SAMPLE PAGE)"
 description: "Second placeholder page. Copy this file to add a new listicle."
 updated: 2026-11-29
 noindex: true
+draft: true
 products:
   - name: "Product C (placeholder)"
     tagline: "Placeholder tagline."
