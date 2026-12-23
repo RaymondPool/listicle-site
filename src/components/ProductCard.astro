@@ -1,29 +1,33 @@
 ---
-interface Props {
-  rank: number;
-  name: string;
-  tagline: string;
-  bestFor?: string;
-  pricing?: string;
-  pros: string[];
-  cons: string[];
-  affiliateUrl?: string;
-  ctaLabel: string;
-}
-const { rank, name, tagline, bestFor, pricing, pros, cons, affiliateUrl, ctaLabel } = Astro.props;
+import type { CollectionEntry } from 'astro:content';
+interface Props { product: CollectionEntry<'listicles'>['data']['products'][number]; id: string }
+const { product: p, id } = Astro.props;
+const tested = p.test?.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
-<section class="card">
-  <h3>{name}</h3>
-  <p>{tagline}</p>
-  {bestFor && <p class="muted"><strong>Best for:</strong> {bestFor}</p>}
-  {pricing && <p class="muted"><strong>Pricing:</strong> {pricing}</p>}
-  {(pros.length > 0 || cons.length > 0) && (
-    <div class="cols">
-      <div><strong>Pros</strong><ul>{pros.map((p) => <li>{p}</li>)}</ul></div>
-      <div><strong>Cons</strong><ul>{cons.map((c) => <li>{c}</li>)}</ul></div>
+<section class="card" id={id}>
+  <div class="card-head">
+    <div>
+      {p.badge && <span class="badge">{p.badge}</span>}
+      <h3>{p.name}</h3>
+    </div>
+    {p.test && <div class="score"><strong>{p.test.score.toFixed(1)}</strong><span>out of 10</span></div>}
+  </div>
+  <p>{p.tagline}</p>
+  {p.bestFor && <div class="best-for"><strong>Best for</strong>{p.bestFor}</div>}
+  {p.screenshot && <img class="shot" src={p.screenshot.src} alt={p.screenshot.alt} loading="lazy" />}
+  {p.test && (
+    <div class="tested">
+      <strong>Our test, {tested}</strong>
+      <p>{p.test.summary}</p>
+      {p.test.recordingUrl && <a href={p.test.recordingUrl}>Listen to the call</a>}
     </div>
   )}
-  {affiliateUrl && (
-    <a class="btn" href={affiliateUrl} rel="sponsored nofollow noopener" target="_blank">{ctaLabel}</a>
+  {(p.pros.length > 0 || p.cons.length > 0) && (
+    <div class="cols">
+      <div class="pros"><strong>Pros</strong><ul>{p.pros.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="cons"><strong>Cons</strong><ul>{p.cons.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
   )}
+  {p.pricing && <div class="pricing"><strong>Pricing</strong><p>{p.pricing}</p></div>}
+  {p.affiliateUrl && <a class="btn" href={p.affiliateUrl} rel="sponsored nofollow noopener" target="_blank">{p.ctaLabel}</a>}
 </section>
