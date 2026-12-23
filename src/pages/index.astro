@@ -13,11 +13,12 @@ const pages = all.sort((a, b) => b.data.updated.getTime() - a.data.updated.getTi
   <Disclosure />
   <h2>Latest comparisons</h2>
   {pages.length === 0 ? <p class="muted">Coming soon.</p> : (
-    <ul class="list">
+    <ul class="list posts">
       {pages.map((p) => (
         <li>
           <a href={`/best/${p.id}/`}>{p.data.title}</a>
           <div class="muted">{p.data.description}</div>
+          <div class="chips">{p.data.products.map((x) => <span>{x.name}{x.startPrice && ` · ${x.startPrice}`}</span>)}</div>
         </li>
       ))}
     </ul>
