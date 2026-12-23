@@ -5,6 +5,10 @@ updated: 2026-12-06
 noindex: false
 products:
   - name: "Nextiva XBert"
+    badge: "Calls, texts and web chat"
+    startPrice: "$99/month"
+    included: "100 interactions"
+    trial: "30-day money-back guarantee"
     tagline: "AI receptionist for calls, texts and web chats, sold on its own or added to a Nextiva phone plan."
     bestFor: "Small businesses that want a flat monthly price and a long-established phone company behind the product."
     pricing: "From $99/month for 100 interactions, then $1.50 per extra conversation (product page). Some promotional offers list different usage terms. No contracts and a 30-day money-back guarantee."
@@ -18,6 +22,10 @@ products:
     # affiliateUrl: add after Nextiva approves the application
     ctaLabel: "See Nextiva XBert"
   - name: "Smith.ai"
+    badge: "Human back-up"
+    startPrice: "$50/month (AI plan)"
+    included: "25 calls"
+    trial: "30-day money-back guarantee"
     tagline: "AI receptionist with optional live agents, billed per call."
     bestFor: "Businesses that want an AI front line with the option to bring in a human on certain calls."
     pricing: "AI plans: Basic $50/month for 25 calls, then $3 per call. Pro $150/month at $2 per call. Custom $500/month at $1.67 per call. No setup fees and a 30-day money-back guarantee. Human-first receptionist plans are priced separately, starting at $300/month for 30 calls."
@@ -31,6 +39,8 @@ products:
     # affiliateUrl: add after Smith.ai approves the application
     ctaLabel: "See Smith.ai"
   - name: "Dialora"
+    badge: "Outbound calling"
+    trial: "7-day free trial"
     tagline: "AI voice agent platform for inbound and outbound calls."
     bestFor: "Businesses that also want outbound call campaigns, or need agents that speak more than one language."
     pricing: "Not published on the site. A 7-day free trial is offered; trial limits and card requirements are not stated."
@@ -43,6 +53,16 @@ products:
       - "The site gives few details on specific CRM integrations."
     affiliateUrl: "https://dialora.ai/?ref=raymond"
     ctaLabel: "Try Dialora"
+fit:
+  - need: "You want calls, texts and web chat covered"
+    pick: "Nextiva XBert"
+    why: "The $99 plan covers all three, up to 100 interactions a month."
+  - need: "You want a person available on some calls"
+    pick: "Smith.ai"
+    why: "Live agents can be added per call on top of the AI plan."
+  - need: "You also make outbound calls"
+    pick: "Dialora"
+    why: "It handles outbound campaigns, but you have to ask for the price."
 faq:
   - q: "How much does an AI receptionist cost?"
     a: "Among the tools above, published plans start at $50 a month for Smith.ai's Basic AI plan and $99 a month for Nextiva XBert. Dialora does not publish prices. Most plans also charge per call or per conversation once you pass the included amount, so estimate your monthly call volume before you compare."

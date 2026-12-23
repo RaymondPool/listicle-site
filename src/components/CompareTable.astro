@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { products: CollectionEntry<'listicles'>['data']['products'] }
+const { products } = Astro.props;
+const scored = products.some((p) => p.test);
+---
+<div class="table-wrap" tabindex="0" role="region" aria-label="Price comparison">
+  <table>
+    <thead><tr><th>Tool</th>{scored && <th>Score</th>}<th>Starts at</th><th>Includes</th><th>Trial or guarantee</th></tr></thead>
+    <tbody>
+      {products.map((p, i) => (
+        <tr>
+          <th scope="row"><a href={`#pick-${i + 1}`}>{p.name}</a></th>
+          {scored && <td>{p.test ? p.test.score.toFixed(1) : 'Not tested'}</td>}
+          <td>{p.startPrice ?? 'Not published'}</td>
+          <td>{p.included ?? 'Not stated'}</td>
+          <td>{p.trial ?? 'Not stated'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
